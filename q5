@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tip Calculator</title>
+<style>
+    body {
+        font-family: Arial;
+        padding: 30px;
+        background: #e8f0ff;
+    }
+    .container {
+        width: 450px;
+        margin: auto;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #bbb;
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px;
+        border-radius: 5px;
+        border: 1px solid #aaa;
+    }
+    select {
+        width: 95%;
+        padding: 10px;
+        margin: 10px;
+        border-radius: 5px;
+        border: 1px solid #aaa;
+    }
+    #result {
+        margin-top: 20px;
+        padding: 10px;
+        background: #d6eaff;
+        border-left: 5px solid #0077ff;
+        border-radius: 5px;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Tip Calculator</h2>
+
+    <label>Bill Amount (₹):</label>
+    <input type="number" id="bill" placeholder="Enter bill amount" onkeyup="calculate()">
+
+    <label>Tip Percentage:</label>
+    <select id="tip" onchange="calculate()">
+        <option value="5">5%</option>
+        <option value="10">10%</option>
+        <option value="15">15%</option>
+        <option value="20">20%</option>
+    </select>
+
+    <label>No. of People:</label>
+    <input type="number" id="people" value="1" min="1" onkeyup="calculate()">
+
+    <div id="result">Enter values to calculate...</div>
+</div>
+
+<script>
+function calculate() {
+
+    let bill = parseFloat(document.getElementById("bill").value);
+    let tipPercent = parseFloat(document.getElementById("tip").value);
+    let people = parseInt(document.getElementById("people").value);
+
+    if (!bill || !people || people <= 0) {
+        document.getElementById("result").innerHTML = "Enter valid details";
+        return;
+    }
+
+    let tip = (bill * tipPercent) / 100;
+    let total = bill + tip;
+    let perPerson = total / people;
+
+    document.getElementById("result").innerHTML =
+        `<b>Total Tip:</b> ₹${tip.toFixed(2)}<br>
+         <b>Total Amount:</b> ₹${total.toFixed(2)}<br>
+         <b>Per Person:</b> ₹${perPerson.toFixed(2)}`;
+}
+</script>
+
+</body>
+</html>
