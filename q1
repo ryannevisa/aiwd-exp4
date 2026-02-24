@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Calculator</title>
+<style>
+    body {
+        font-family: Arial;
+        padding: 30px;
+        background: #f2f2f2;
+    }
+    .container {
+        width: 450px;
+        margin: auto;
+        padding: 20px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #bbb;
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 10px;
+        border-radius: 5px;
+        border: 1px solid #aaa;
+    }
+    button {
+        padding: 10px 20px;
+        margin: 5px;
+        border: none;
+        background: #007bff;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #0056b3;
+    }
+    #result {
+        margin-top: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        color: green;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Simple Calculator</h2>
+
+    <input type="number" id="num1" placeholder="Enter Number 1">
+    <input type="number" id="num2" placeholder="Enter Number 2">
+
+    <br>
+
+    <button onclick="add()">+ Add</button>
+    <button onclick="sub()">- Subtract</button>
+    <button onclick="mul()">× Multiply</button>
+    <button onclick="div()">÷ Divide</button>
+    <button onclick="clearResult()" style="background:red;">Clear</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function getValues() {
+    return {
+        a: parseFloat(document.getElementById("num1").value),
+        b: parseFloat(document.getElementById("num2").value)
+    };
+}
+
+function add() {
+    let { a, b } = getValues();
+    document.getElementById("result").innerHTML = "Result = " + (a + b);
+}
+
+function sub() {
+    let { a, b } = getValues();
+    document.getElementById("result").innerHTML = "Result = " + (a - b);
+}
+
+function mul() {
+    let { a, b } = getValues();
+    document.getElementById("result").innerHTML = "Result = " + (a * b);
+}
+
+function div() {
+    let { a, b } = getValues();
+    if (b === 0) {
+        document.getElementById("result").innerHTML = "Cannot divide by zero!";
+    } else {
+        document.getElementById("result").innerHTML = "Result = " + (a / b);
+    }
+}
+
+function clearResult() {
+    document.getElementById("result").innerHTML = "";
+    document.getElementById("num1").value = "";
+    document.getElementById("num2").value = "";
+}
+</script>
+
+</body>
+</html>
